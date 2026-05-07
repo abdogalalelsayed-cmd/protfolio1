@@ -116,5 +116,13 @@
             mc.height = window.innerHeight;
         });
     </script>
+    <audio id="bg-music" src="song.mp3" loop autoplay muted></audio>
+<script>
+  const music = document.getElementById('bg-music');
+  music.muted = false;
+  music.play().catch(() => {
+    document.addEventListener('click', () => music.play(), { once: true });
+  });
+</script>
 </body>
 </html>
